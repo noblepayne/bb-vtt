@@ -35,7 +35,7 @@
             makeWrapper ${babashka}/bin/bb $out/bin/bb-vtt \
               --prefix PATH : ${babashka}/bin \
               --add-flags "-cp $out/share/bb-vtt/src" \
-              --run "cd $out/share/bb-vtt && exec"
+              --add-flags "--config $out/share/bb-vtt/bb.edn"
           '';
 
           meta = with pkgs.lib; {
