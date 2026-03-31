@@ -17,9 +17,4 @@
   shift
   {:doc     "Shift all VTT cue timestamps by a fixed offset in seconds"
    :depends [-load]
-   :task    (core/dispatch (into ["shift"] *command-line-args*))}
-
-  help
-  {:doc  "Show available commands"
-   :depends [-load]
-   :task (core/dispatch [])}}}
+   :task    (core/dispatch (into ["shift"] *command-line-args*))}}}

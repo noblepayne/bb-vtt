@@ -35,8 +35,7 @@
             makeWrapper ${babashka}/bin/bb $out/bin/bb-vtt \
               --prefix PATH : ${babashka}/bin \
               --add-flags "-cp $out/share/bb-vtt/src" \
-              --add-flags "-m" \
-              --add-flags "core"
+              --run "cd $out/share/bb-vtt && exec"
           '';
 
           meta = with pkgs.lib; {
@@ -73,6 +72,7 @@
             echo ""
             echo "  nix build       - Build the package"
             echo "  nix run         - Run the built package"
+            export SHELL=''${OLDSHELL:-$SHELL}
           '';
         };
 
