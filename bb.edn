@@ -1,0 +1,25 @@
+{:paths ["src"]
+
+ :tasks
+ {;; Internal: load all namespaces before any task runs
+  -load
+  {:task (do (require '[vtt.core]
+                      '[vtt.parser]
+                      '[whisper.core]
+                      '[transcript.shift]
+                      '[core]))}
+
+  convert
+  {:doc     "Convert Whisper or Auphonic JSON to WebVTT"
+   :depends [-load]
+   :task    (core/dispatch (into ["convert"] *command-line-args*))}
+
+  shift
+  {:doc     "Shift all VTT cue timestamps by a fixed offset in seconds"
+   :depends [-load]
+   :task    (core/dispatch (into ["shift"] *command-line-args*))}
+
+  help
+  {:doc  "Show available commands"
+   :depends [-load]
+   :task (core/dispatch [])}}}
